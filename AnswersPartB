@@ -1,0 +1,39 @@
+---ii Extract all students in Y1S1 with the tution they have paid
+SELECT 
+    tblstudent.StudentName,
+    tblstudent.Year,
+    Finance.Tuition_Fee
+FROM tblstudent
+JOIN Finance
+ON tblstudent.StudentID = Finance.StudentID
+WHERE tblstudent.Year = 'Y1S1';
+
+
+----iii Display the student name , studentid,year and tuitionfee for all students who have paid tuition >= 30000
+SELECT
+    tblstudent.StudentName,
+    tblstudent.Year,
+    Finance.Tuition_Fee
+FROM tblstudent
+JOIN tblFinance
+ON tblstudent.StudentID = Finance.StudentID
+WHERE tblFinance.Tuition_Fee >= 30000;
+
+
+--iv Add a new record with the following values Dan 20/04/2001,Y1S2,0723456123
+INSERT INTO tblstudent
+(StudentName, StudentID, Birthdate, Year, MobileNo)
+
+('Dan', 28, '2001-04-20', 'Y1S2', '0723456123');
+
+
+--v change the student name of student with Student id 26 to Nelson
+
+UPDATE tblstudent
+SET StudentName = 'Nelson'
+WHERE StudentID = 26;
+
+---vi Calculate the tuition fee(display it as 'Highest Amount'), and lowest price d
+
+
+

@@ -1,0 +1,118 @@
+---Creating students stable to carryout sql
+CREATE TABLE tblstudent(
+StudentName VARCHAR(100),
+sTUDENTID INTEGER PRIMARY KEY,
+Birthdate DATE,
+Year VARCHAR(10),
+MobileNo VARCHAR (20)
+);
+
+
+-----creating a table for finance
+CREATE TABLE Finance (
+    StudentID INTEGER,
+    Tuition_Fee NUMERIC(10,2),
+    Administration_Fee NUMERIC(10,2),
+    Exams_Fee NUMERIC(10,2),
+    Medical_Fee NUMERIC(10,2),
+
+    CONSTRAINT fk_student
+    FOREIGN KEY (StudentID)
+    REFERENCES tblstudent(StudentID)
+);
+
+
+---Inserting student details for the question
+INSERT INTO tblstudent
+(StudentName, StudentID, Birthdate, Year, MobileNo)
+VALUES
+('Jane', 235, '1987-01-12', 'Y1S2', '0722245321'),
+('Nicholas', 26, '2002-07-22', 'Y1S1', '0720458674'),
+('Cyrus', 1, '1989-06-15', 'Y2S1', '0704231345'),
+('Neema', 2, '2008-11-29', 'Y2S1', '0733876987'),
+('Caroline', 3, '2002-10-18', 'Y1S1', '0732568448'),
+('Judith', 29, '2003-06-17', 'Y4S2', '0711234567'),
+('Grace', 127, '2000-01-14', 'Y1S2', '0733765987');
+
+
+
+----inserting finace details for students
+INSERT INTO Finance
+(StudentID, Tuition_Fee, Administration_Fee, Exams_Fee, Medical_Fee)
+VALUES
+(235, 30000, 5000, 3000, 4000),
+(26, 40000, 5000, 2000, 4000),
+(1, 34000, 5000, 3000, 4000),
+(2, 23000, 5000, 3000, 4000),
+(3, 20000, 5000, 3000, 4000),
+(29, 35000, 5000, 2000, 4000),
+(127, 28000, 5000, 3000, 4000);
+
+
+
+
+
+
+
+
+
+
+
+
+-- -- Create Departments Table
+-- CREATE TABLE departments (
+--     id INT PRIMARY KEY,
+--     name VARCHAR(255)
+-- );
+
+-- -- Create Employees Table
+-- CREATE TABLE employees (
+--     id INT PRIMARY KEY,
+--     name VARCHAR(255),
+--     salary DECIMAL(10,2),
+--     department_id INT,
+--     hire_date DATE,
+
+--     CONSTRAINT fk_department
+--     FOREIGN KEY (department_id)
+--     REFERENCES departments(id)
+-- );
+
+-- -- Insert values into Departments Table
+-- INSERT INTO departments (id, name)
+-- VALUES
+-- (1, 'Engineering'),
+-- (2, 'Sales'),
+-- (3, 'Marketing'),
+-- (4, 'HR');
+
+-- -- Insert values into Employees Table
+-- INSERT INTO employees (id, name, salary, department_id, hire_date)
+-- VALUES
+-- (1, 'Alice', 60000.00, 1, '2020-01-01'),
+-- (2, 'Bob', 70000.00, 1, '2020-01-15'),
+-- (3, 'Charlie', 80000.00, 2, '2020-02-01'),
+-- (4, 'Dave', 90000.00, 3, '2020-02-15'),
+-- (5, 'Eve', 100000.00, 4, '2020-03-01');
+
+
+-- CREATE TABLE students (
+--     reg_no VARCHAR(10) PRIMARY KEY,
+--     first_name VARCHAR(50),
+--     last_name VARCHAR(50),
+--     course VARCHAR(20),
+--     gender VARCHAR(10),
+--     d_o_b DATE
+-- )
+
+-- INSERT INTO students
+-- (reg_no, first_name, last_name, course, gender, d_o_b)
+-- VALUES
+-- ('1/2016', 'John', 'Mutuku', 'DCS', 'Male', '1990-06-13'),
+
+-- ('2/2016', 'Steve', 'KipKorir', 'DCS', 'Male', '1985-03-13'),
+
+-- ('3/2016', 'Susan', 'Mutua', 'CIT', 'Female', '1986-11-19'),
+
+-- ('4/2017', 'Steve', 'Kingori', 'DBIT', 'Male', '1978-03-01');
+

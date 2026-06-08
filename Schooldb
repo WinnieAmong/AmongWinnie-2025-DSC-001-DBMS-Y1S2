@@ -1,0 +1,17 @@
+-----Question two 
+Create School
+
+---write an sql to display all record in students table 
+SELECT *
+FROM student
+
+
+---Give an sql statement to add a new record into department table
+INSERT INTO  department 
+(dept_number, date, department_name)
+VALUES
+(4, 23,'IT');
+
+----delete all records from the course table
+DELETE *
+FROM course
